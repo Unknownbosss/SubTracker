@@ -9,7 +9,9 @@ if (!DB_URI) {
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(DB_URI);
+    await mongoose.connect(DB_URI, {
+      retryWrites: false,
+    });
     console.log("Connected to database");
   } catch (error) {
     console.error("Error connecting to database: ", error);
