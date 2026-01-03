@@ -9,7 +9,6 @@ import errorMiddleware from "./middlewares/error.middleware.js";
 
 const app = express();
 
-
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -21,7 +20,7 @@ app.use(cookieParser);
 app.use(errorMiddleware);
 
 app.get("/", (req, res) => {
-  res.json({ "body": "Welcome to the Subsciption Tracker API!" });
+  res.json({ body: "Welcome to the Subsciption Tracker API!" });
 });
 
 app.listen(PORT, async () => {
