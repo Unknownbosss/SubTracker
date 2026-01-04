@@ -5,6 +5,7 @@ import jwt from "jsonwebtoken";
 import { JWT_EXPIRES_IN, JWT_SECRET } from "../config/env.js";
 
 export const signUp = async (req, res, next) => {
+  console.log("sigining up");
   const session = await mongoose.startSession();
   session.startTransaction();
 
