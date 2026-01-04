@@ -22,6 +22,7 @@ const subscriptionSchema = new mongoose.Schema(
     frequency: {
       type: String,
       enum: ["daily", "weekly", "monthly", "yearly"],
+      required: true,
     },
     category: {
       type: String,
@@ -49,7 +50,7 @@ const subscriptionSchema = new mongoose.Schema(
     },
     startDate: {
       type: Date,
-      require: true,
+      required: true,
       validate: {
         validator: (value) => value <= new Date(),
         message: "Start date must be in the past",
@@ -75,7 +76,7 @@ const subscriptionSchema = new mongoose.Schema(
 );
 
 // Auto calculate renewal date if missing
-subscriptionSchema.pre("save", (next) => {
+subscriptionSchema.pre("save", function (next) {
   if (!this.renewalDate) {
     const renewalPeriods = {
       daily: 1,
@@ -94,7 +95,7 @@ subscriptionSchema.pre("save", (next) => {
     this.status = "expired";
   }
 
-  next();
+  // next(); Async middleware does not need the next
 });
 
 const Subscription = mongoose.model("Subscription", subscriptionSchema);
